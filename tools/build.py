@@ -1787,7 +1787,6 @@ legal = '''    <section class="legal">
         Siège social et agence : 23 rue de la Pie, 28000 Chartres — Tél. ''' + TEL + '''<br>
         SIREN : 891 686 370 · SIRET : 891 686 370 00018 · RCS Chartres 891 686 370<br>
         N° de TVA intracommunautaire : FR09 891686370<br>
-        Capital social : <span class="todo">à compléter</span><br>
         Directeur de la publication : Yann Hay, président.</p>
         <h2>Hébergement</h2>
         <p><span class="todo">Nom, adresse et téléphone de l'hébergeur à compléter.</span></p>
