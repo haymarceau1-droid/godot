@@ -30,7 +30,7 @@ NAV = [(h, t) for h, t, _, _ in SERVICES] + [("la-maison.html", "La maison"), ("
 
 LD_STORE = {
     "@context": "https://schema.org", "@type": "JewelryStore", "@id": SITE + "/#agence",
-    "name": "Godot & Fils Chartres", "image": SITE + "/assets/img/og-agence.jpg",
+    "name": "Godot & Fils Chartres", "legalName": "WINTHORPE STRATTON", "vatID": "FR09891686370", "image": SITE + "/assets/img/og-agence.jpg",
     "geo": {"@type": "GeoCoordinates", "latitude": 48.4456, "longitude": 1.4884},
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Godot+et+Fils+Chartres+23+rue+de+la+Pie",
     "areaServed": {"@type": "City", "name": "Chartres"},
@@ -1783,9 +1783,12 @@ legal = '''    <section class="legal">
       <div class="container narrow">
         <h1>Mentions légales</h1>
         <h2>Éditeur du site</h2>
-        <p>Godot &amp; Fils Chartres — 23 rue de la Pie, 28000 Chartres — Tél. ''' + TEL + '''<br>
-        Raison sociale : <span class="todo">à compléter</span> · SIRET : <span class="todo">à compléter</span> · RCS : <span class="todo">à compléter</span><br>
-        Directeur de la publication : <span class="todo">à compléter</span></p>
+        <p>Le site godotetfils-chartres.fr est édité par la société <strong>WINTHORPE STRATTON</strong>, société par actions simplifiée (SAS), exploitant l'agence <strong>Godot &amp; Fils Chartres</strong>.<br>
+        Siège social et agence : 23 rue de la Pie, 28000 Chartres — Tél. ''' + TEL + '''<br>
+        SIREN : 891 686 370 · SIRET : 891 686 370 00018 · RCS Chartres 891 686 370<br>
+        N° de TVA intracommunautaire : FR09 891686370<br>
+        Capital social : <span class="todo">à compléter</span><br>
+        Directeur de la publication : Yann Hay, président.</p>
         <h2>Hébergement</h2>
         <p><span class="todo">Nom, adresse et téléphone de l'hébergeur à compléter.</span></p>
         <h2>Avertissement : informations financières</h2>
