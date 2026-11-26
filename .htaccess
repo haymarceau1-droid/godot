@@ -12,6 +12,10 @@ RewriteRule ^ https://www.godotetfils-chartres.fr%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [L,R=301]
+# MODE MAINTENANCE : sans le cookie d'accès, tout est redirigé vers la page de maintenance (HTTP 503)
+RewriteCond %{REQUEST_URI} !^/(maintenance\.php|robots\.txt|site\.webmanifest|assets/) [NC]
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)godot_access=74eef591878170d20b0dfa874a11cb1c37393cbbdbcc0f404671966b2a2b67f5(;|$)
+RewriteRule ^ /maintenance.php [L]
 </IfModule>
 
 # Anciennes adresses du site -> nouvelles pages

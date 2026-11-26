@@ -98,3 +98,10 @@ Pour repasser en mode test (aucune indexation) : `INDEXABLE = False`, puis `pyth
 
 `python3 tools/build.py` génère aussi un fichier `.htaccess` (Apache / LiteSpeed) : redirection HTTPS et vers `www.godotetfils-chartres.fr`, redirections 301 des anciennes adresses du site vers les nouvelles pages, page 404, compression, cache (1 an pour CSS/JS versionnés, 1 mois pour les images) et en-têtes de sécurité.
 Envoyer à la racine du site : tous les fichiers du dépôt sauf `tools/`, `api/`, `node_modules/` et `vercel.json` (réservé à Vercel). Le bloc « Cours en direct » ne s'affiche que si `/api/cours` répond (fonction à porter en PHP sur Hostinger).
+
+## Mode maintenance (accès par mot de passe)
+
+Tant que `MAINTENANCE = True` dans `tools/build.py`, `python3 tools/build.py` génère `maintenance.php` et une règle dans `.htaccess` : tout visiteur sans le cookie d'accès reçoit la page « Site en maintenance » (HTTP 503, `noindex`), et le mot de passe saisi sur cette page donne accès au site pendant 30 jours.
+- Changer le mot de passe : `python3 tools/set-maintenance-password.py` (n'enregistre qu'une empreinte PBKDF2 dans `tools/maintenance.json`), puis `python3 tools/build.py`.
+- Ouvrir le site au public : `MAINTENANCE = False`, relancer `python3 tools/build.py`, puis envoyer le nouveau `.htaccess` et supprimer `maintenance.php` du serveur.
+- Fonctionne sur un hébergement Apache / LiteSpeed avec PHP (Hostinger). Un déploiement Vercel n'applique pas cette protection.
