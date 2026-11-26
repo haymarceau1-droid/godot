@@ -6,10 +6,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.godotetfils-chartres.fr"
 # Mode test : tant que INDEXABLE est False, aucune page n'est indexable (meta noindex, robots.txt, en-tête X-Robots-Tag, pas de sitemap).
 # Pour ouvrir le site aux moteurs de recherche : passer INDEXABLE à True et relancer python3 tools/build.py.
-INDEXABLE = True
+INDEXABLE = False
 # Mode maintenance : tant que MAINTENANCE est True, les visiteurs voient une page « site en maintenance » (HTTP 503) et seule la
 # saisie du mot de passe (voir tools/set-maintenance-password.py) donne accès au site. Nécessite Apache/LiteSpeed + PHP (Hostinger).
-MAINTENANCE = True
+MAINTENANCE = False
+# Redirection forcée vers le domaine officiel (HTTPS + www). À mettre à True une fois le site sur godotetfils-chartres.fr.
+FORCE_DOMAIN = False
 
 import hashlib
 def _asset_version():
@@ -2003,6 +2005,11 @@ else:
         os.remove(os.path.join(ROOT, "maintenance.php"))
 
 HOST = SITE.replace("https://", "")
+domain_rules = (f"""RewriteCond %{{HTTPS}} !=on [OR]
+RewriteCond %{{HTTP_HOST}} !^{HOST.replace('.', chr(92) + '.')}$ [NC]
+RewriteRule ^ {SITE}%{{REQUEST_URI}} [L,R=301]""" if FORCE_DOMAIN else """RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]""")
 htaccess = f"""# Généré par tools/build.py : ne pas modifier à la main
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
@@ -2011,9 +2018,7 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # HTTPS + domaine canonique ({HOST})
-RewriteCond %{{HTTPS}} !=on [OR]
-RewriteCond %{{HTTP_HOST}} !^{HOST.replace('.', chr(92) + '.')}$ [NC]
-RewriteRule ^ {SITE}%{{REQUEST_URI}} [L,R=301]
+{domain_rules}
 # /index.html -> /
 RewriteCond %{{THE_REQUEST}} \\s/index\\.html[\\s?]
 RewriteRule ^index\\.html$ / [L,R=301]
@@ -2026,7 +2031,6 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-Header always set Strict-Transport-Security "max-age=31536000"
 """ + ('' if INDEXABLE else 'Header always set X-Robots-Tag "noindex, nofollow, noarchive"\n') + """</IfModule>
 
 <IfModule mod_deflate.c>

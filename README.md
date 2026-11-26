@@ -105,3 +105,7 @@ Tant que `MAINTENANCE = True` dans `tools/build.py`, `python3 tools/build.py` g�
 - Changer le mot de passe : `python3 tools/set-maintenance-password.py` (n'enregistre qu'une empreinte PBKDF2 dans `tools/maintenance.json`), puis `python3 tools/build.py`.
 - Ouvrir le site au public : `MAINTENANCE = False`, relancer `python3 tools/build.py`, puis envoyer le nouveau `.htaccess` et supprimer `maintenance.php` du serveur.
 - Fonctionne sur un hébergement Apache / LiteSpeed avec PHP (Hostinger). Un déploiement Vercel n'applique pas cette protection.
+
+## Branche « sans maintenance » (hébergement temporaire)
+
+Cette branche a `MAINTENANCE = False` (aucun mot de passe), `INDEXABLE = False` (noindex, `robots.txt` en `Disallow: /`, pas de sitemap : pour ne pas faire indexer l'adresse temporaire) et `FORCE_DOMAIN = False` (pas de redirection vers godotetfils-chartres.fr). Pour le passage en production sur le vrai domaine : `FORCE_DOMAIN = True` et `INDEXABLE = True`, puis `python3 tools/build.py`.
