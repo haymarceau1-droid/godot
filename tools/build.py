@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.godotetfils-chartres.fr"
 # Mode test : tant que INDEXABLE est False, aucune page n'est indexable (meta noindex, robots.txt, en-tête X-Robots-Tag, pas de sitemap).
 # Pour ouvrir le site aux moteurs de recherche : passer INDEXABLE à True et relancer python3 tools/build.py.
-INDEXABLE = False
+INDEXABLE = True
 
 import hashlib
 def _asset_version():
@@ -34,6 +34,9 @@ LD_STORE = {
     "geo": {"@type": "GeoCoordinates", "latitude": 48.4456, "longitude": 1.4884},
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Godot+et+Fils+Chartres+23+rue+de+la+Pie",
     "areaServed": {"@type": "City", "name": "Chartres"},
+    "sameAs": ["https://www.facebook.com/profile.php?id=100063818612511", "https://www.instagram.com/godot.chartres/",
+               "https://www.youtube.com/channel/UCN-FwhVlacmvbK8Yno6wCug", "https://www.achat-or-et-argent.fr/agence-chartres"],
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+33237834977", "contactType": "customer service", "areaServed": "FR", "availableLanguage": "French"},
     "description": "Achat et vente d'or, d'argent, de pièces, de lingots et de bijoux. Bureau de change.",
     "url": SITE + "/", "telephone": TEL_HREF, "foundingDate": "2020",
     "logo": SITE + "/assets/img/logo-noir.png",
@@ -238,7 +241,7 @@ SEO = {   # titres (≤ ~60 caractères) et descriptions (≤ ~155) par page ; "
         "Agence Godot &amp; Fils à Chartres, 23 rue de la Pie : achat et vente d'or, d'argent, pièces, lingots et bijoux. Estimation gratuite, sans rendez-vous.", None),
     "vendre-or.html": ("Vendre son or et son argent à Chartres | Godot &amp; Fils",
         "Vendez or, argent, bijoux, pièces et lingots à Chartres. Estimation gratuite sous vos yeux, sans rendez-vous, prix affichés en agence. 23 rue de la Pie.", "Rachat d'or et d'argent"),
-    "acheter-or.html": ("Acheter or et argent à Chartres : pièces, lingots | Godot &amp; Fils",
+    "acheter-or.html": ("Acheter or et argent à Chartres : pièces et lingots",
         "Achetez pièces et lingots d'or et d'argent à Chartres : Napoléon, Souverain, Krugerrand, Maple Leaf, Philharmonique. Conseils et prix en agence.", "Vente de pièces et lingots d'or et d'argent"),
     "numismatique.html": ("Numismatique à Chartres : estimation de pièces | Godot &amp; Fils",
         "Faites estimer vos pièces de collection à Chartres (Napoléon, Hercule, Semeuse, louis d'or) : valeur du métal et valeur numismatique. Gratuit.", "Estimation de pièces de collection"),
@@ -246,10 +249,12 @@ SEO = {   # titres (≤ ~60 caractères) et descriptions (≤ ~155) par page ; "
         "Rachat d'argenterie, de pièces d'argent, de platine et de bijoux anciens à Chartres. Estimation gratuite et sans engagement chez Godot &amp; Fils.", "Rachat d'argenterie, platine et bijoux"),
     "change.html": ("Bureau de change à Chartres | Godot &amp; Fils",
         "Bureau de change à Chartres : achat et vente de devises étrangères avant ou après votre voyage. Taux affichés en agence, 23 rue de la Pie.", "Bureau de change"),
-    "pourquoi-investir-or.html": ("Pourquoi investir dans l'or ? Rendements et risques | Godot &amp; Fils",
+    "pourquoi-investir-or.html": ("Pourquoi investir dans l'or ? Rendements et risques",
         "Rendement annuel moyen de l'or depuis 2000, effet de l'inflation, valeur refuge et risques. Information générale, jamais un conseil en investissement.", None),
     "comparer.html": ("Comparer or, actions, immobilier, Livret A | Godot &amp; Fils",
         "Comparez l'or, le S&amp;P 500, le CAC 40, l'immobilier et le Livret A depuis 2000 et simulez votre capital. Information générale, pas un conseil.", None),
+    "contact.html": ("Contact et accès | Godot &amp; Fils Chartres",
+        "Agence Godot &amp; Fils à Chartres, 23 rue de la Pie : horaires, téléphone 02 37 83 49 77 et plan d'accès. Ouvert du lundi au vendredi, 9h30-18h.", None),
     "la-maison.html": ("La maison Godot &amp; Fils : histoire et réseau d'agences",
         "Découvrez l'histoire de la maison Godot &amp; Fils, ses engagements, son réseau de 125 agences et l'agence de Chartres, 23 rue de la Pie.", None),
 }
@@ -257,6 +262,32 @@ CRUMB = {"vendre-or.html": "Vendre or et argent", "acheter-or.html": "Acheter or
          "argent-bijoux.html": "Argenterie et bijoux", "change.html": "Bureau de change", "pourquoi-investir-or.html": "Pourquoi investir dans l'or",
          "comparer.html": "Comparer les placements", "la-maison.html": "La maison", "contact.html": "Contact", "faq.html": "Questions fréquentes"}
 OG_IMG = SITE + "/assets/img/og-agence.jpg"
+# Anciennes adresses du site -> nouvelles pages (redirections 301 générées dans .htaccess et vercel.json)
+REDIRECTS = {
+    "/achat-vente-metaux-precieux-or-argent-28-chartres": "/acheter-or.html",
+    "/achat-or-argent-bijoux-pieces-28-chartres": "/vendre-or.html",
+    "/change-devises-internationales-coupures-28-chartres": "/change.html",
+    "/numismatique-pieces-collection-28-chartres": "/numismatique.html",
+    "/agences-reseau-maps-adresse-28-chartres": "/la-maison.html",
+    "/article_popup_3_1_achetez-et-vendez-de-or-et-de-argent-a-chartres-avec-godot-fils_fr.html": "/acheter-or.html",
+    "/article_1_1_pourquoi-comment-acheter-de-or-_fr.html": "/pourquoi-investir-or.html",
+    "/avis-client-godot-et-fils-or-argent": "/",
+    "/contact-agence-charte-godot-fils-28": "/contact.html",
+    "/mentions-legales-site-godot-fils-chartre-": "/mentions-legales.html",
+    "/conditions-generales-d-utilisation.html": "/mentions-legales.html",
+    "/gestion_des_cookies.html": "/mentions-legales.html",
+}
+
+FAQ_PAGES = {
+    "index.html": FAQ_G["avant"] + FAQ_G["vendre"][:1],
+    "vendre-or.html": FAQ_G["avant"][:1] + FAQ_G["avant"][2:] + FAQ_G["vendre"],
+    "acheter-or.html": FAQ_G["acheter"] + FAQ_G["avant"][2:],
+    "argent-bijoux.html": FAQ_G["argent"],
+    "numismatique.html": FAQ_G["numis"] + FAQ_G["avant"][:1],
+    "change.html": FAQ_G["change"] + FAQ_G["avant"][:1],
+    "pourquoi-investir-or.html": FAQ_G["investir"],
+    "comparer.html": FAQ_G["comparer"],
+}
 
 def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
     active = slug
@@ -268,6 +299,13 @@ def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": CRUMB[slug], "item": f"{SITE}/{slug}"}]})
+    if slug in FAQ_PAGES and not noindex:
+        import html as _h
+        lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": _h.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": _h.unescape(a)}} for q, a in FAQ_PAGES[slug]]})
+    if slug == "index.html" and INDEXABLE:
+        lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": "Godot & Fils Chartres", "url": SITE + "/",
+                    "inLanguage": "fr-FR", "publisher": {"@id": SITE + "/#agence"}})
     if service:
         lds.append({"@context": "https://schema.org", "@type": "Service", "name": service, "serviceType": service,
                     "provider": {"@id": SITE + "/#agence"}, "areaServed": {"@type": "City", "name": "Chartres"},
@@ -276,7 +314,10 @@ def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
     og_img = f"{SITE}/assets/img/og/{slug.replace('.html', '')}.jpg" if os.path.exists(_og) else OG_IMG
     ld_tag = "".join(f'\n  <script type="application/ld+json">\n{esc_json(x)}\n  </script>' for x in lds)
     noindex = noindex or not INDEXABLE
-    robots = '\n  <meta name="robots" content="noindex, nofollow">' if noindex else ""
+    robots = ('\n  <meta name="robots" content="noindex, nofollow">' if noindex
+              else '\n  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
+    lcp = ('\n  <link rel="preload" as="image" href="assets/img/devanture.webp" imagesrcset="assets/img/devanture-1280.webp 1280w, assets/img/devanture.webp 1920w" imagesizes="100vw" fetchpriority="high">'
+           if slug == "index.html" else "")
     canon = "" if noindex else f'\n  <link rel="canonical" href="{SITE}/{"" if slug == "index.html" else slug}">'
     html = f'''<!doctype html>
 <html lang="fr">
@@ -300,6 +341,9 @@ def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
   <meta name="twitter:image" content="{og_img}">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">{lcp}
   <link rel="preload" href="assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/josefin-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className+=" js"</script>
@@ -322,6 +366,7 @@ def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
         _wm[0] += 1
         return f'<section class="{m.group(1)} wm-{"r" if _wm[0] % 2 else "l"}"'
     html = re.sub(r'<section class="([^"]*\bsection-dark\b[^"]*)"', _wm_cls, html)
+    html = html.replace('href="index.html"', 'href="./"').replace('href="index.html#', 'href="./#')
     html = re.sub(r"\[\[icon:([a-z0-9-]+)(?::(thin))?\]\]", lambda m: ic(m.group(1), m.group(2) or "light"), html)
     with open(os.path.join(ROOT, slug), "w", encoding="utf-8") as f:
         f.write(html)
@@ -1800,6 +1845,24 @@ legal = '''    <section class="legal">
     </section>'''
 page("mentions-legales.html", "Mentions légales — Godot &amp; Fils Chartres", "Mentions légales du site Godot & Fils Chartres.", legal, cta=False, noindex=True)
 
+# ---------------------------------------------------------------- 404
+page("404.html", "Page introuvable | Godot &amp; Fils Chartres", "Cette page n'existe pas ou a été déplacée.",
+     hero("Page introuvable", "Erreur 404", "Cette page n'existe pas.",
+          "Elle a peut-être été déplacée lors de la refonte du site. Retrouvez l'agence, nos services ou nos horaires depuis l'accueil.", actions=False) + '''
+    <section class="section">
+      <div class="container">
+        <p class="hero-actions"><a class="btn btn-gold" href="index.html">Retour à l'accueil</a><a class="btn btn-outline" href="contact.html">Contact et accès</a></p>
+      </div>
+    </section>''', noindex=True)
+
+# ---------------------------------------------------------------- manifeste
+with open(os.path.join(ROOT, "site.webmanifest"), "w", encoding="utf-8") as f:
+    json.dump({"name": "Godot & Fils Chartres", "short_name": "Godot & Fils", "lang": "fr", "start_url": "/", "display": "browser",
+               "background_color": "#000000", "theme_color": "#000000",
+               "icons": [{"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                         {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+
 # ---------------------------------------------------------------- sitemap / robots
 pages = ["index.html"] + [h for h, _ in NAV] + ["pourquoi-investir-or.html", "comparer.html", "faq.html"]
 if INDEXABLE:
@@ -1824,7 +1887,61 @@ headers = [{"key": "X-Content-Type-Options", "value": "nosniff"},
 if not INDEXABLE:
     headers.append({"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"})
 with open(os.path.join(ROOT, "vercel.json"), "w", encoding="utf-8") as f:
-    json.dump({"headers": [{"source": "/(.*)", "headers": headers},
+    json.dump({"redirects": [{"source": s, "destination": d, "permanent": True} for s, d in REDIRECTS.items()],
+               "headers": [{"source": "/(.*)", "headers": headers},
                            {"source": "/assets/(css|js)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
                            {"source": "/assets/(img|fonts|icons)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}]}, f, indent=2)
     f.write("\n")
+
+# ---------------------------------------------------------------- .htaccess (Hostinger / Apache / LiteSpeed)
+HOST = SITE.replace("https://", "")
+htaccess = f"""# Généré par tools/build.py : ne pas modifier à la main
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# HTTPS + domaine canonique ({HOST})
+RewriteCond %{{HTTPS}} !=on [OR]
+RewriteCond %{{HTTP_HOST}} !^{HOST.replace('.', chr(92) + '.')}$ [NC]
+RewriteRule ^ {SITE}%{{REQUEST_URI}} [L,R=301]
+# /index.html -> /
+RewriteCond %{{THE_REQUEST}} \\s/index\\.html[\\s?]
+RewriteRule ^index\\.html$ / [L,R=301]
+</IfModule>
+
+# Anciennes adresses du site -> nouvelles pages
+""" + "".join(f"RedirectMatch 301 ^{s}$ {d}\n" for s, d in REDIRECTS.items()) + """
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+""" + ('' if INDEXABLE else 'Header always set X-Robots-Tag "noindex, nofollow, noarchive"\n') + """</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/ld+json image/svg+xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 hour"
+ExpiresByType text/html "access plus 5 minutes"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType application/xml "access plus 1 day"
+ExpiresByType text/plain "access plus 1 day"
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+"""
+with open(os.path.join(ROOT, ".htaccess"), "w", encoding="utf-8") as f:
+    f.write(htaccess)

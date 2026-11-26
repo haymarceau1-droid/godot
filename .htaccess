@@ -1,0 +1,59 @@
+# Généré par tools/build.py : ne pas modifier à la main
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# HTTPS + domaine canonique (www.godotetfils-chartres.fr)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\.godotetfils-chartres\.fr$ [NC]
+RewriteRule ^ https://www.godotetfils-chartres.fr%{REQUEST_URI} [L,R=301]
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# Anciennes adresses du site -> nouvelles pages
+RedirectMatch 301 ^/achat-vente-metaux-precieux-or-argent-28-chartres$ /acheter-or.html
+RedirectMatch 301 ^/achat-or-argent-bijoux-pieces-28-chartres$ /vendre-or.html
+RedirectMatch 301 ^/change-devises-internationales-coupures-28-chartres$ /change.html
+RedirectMatch 301 ^/numismatique-pieces-collection-28-chartres$ /numismatique.html
+RedirectMatch 301 ^/agences-reseau-maps-adresse-28-chartres$ /la-maison.html
+RedirectMatch 301 ^/article_popup_3_1_achetez-et-vendez-de-or-et-de-argent-a-chartres-avec-godot-fils_fr.html$ /acheter-or.html
+RedirectMatch 301 ^/article_1_1_pourquoi-comment-acheter-de-or-_fr.html$ /pourquoi-investir-or.html
+RedirectMatch 301 ^/avis-client-godot-et-fils-or-argent$ /
+RedirectMatch 301 ^/contact-agence-charte-godot-fils-28$ /contact.html
+RedirectMatch 301 ^/mentions-legales-site-godot-fils-chartre-$ /mentions-legales.html
+RedirectMatch 301 ^/conditions-generales-d-utilisation.html$ /mentions-legales.html
+RedirectMatch 301 ^/gestion_des_cookies.html$ /mentions-legales.html
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/ld+json image/svg+xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 hour"
+ExpiresByType text/html "access plus 5 minutes"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType application/xml "access plus 1 day"
+ExpiresByType text/plain "access plus 1 day"
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest

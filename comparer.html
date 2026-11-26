@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comparer or, actions, immobilier, Livret A | Godot &amp; Fils</title>
   <meta name="description" content="Comparez l'or, le S&amp;P 500, le CAC 40, l'immobilier et le Livret A depuis 2000 et simulez votre capital. Information générale, pas un conseil.">
-  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.godotetfils-chartres.fr/comparer.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Comparer or, actions, immobilier, Livret A | Godot &amp; Fils">
   <meta property="og:description" content="Comparez l'or, le S&amp;P 500, le CAC 40, l'immobilier et le Livret A depuis 2000 et simulez votre capital. Information générale, pas un conseil.">
@@ -21,6 +22,9 @@
   <meta name="twitter:image" content="https://www.godotetfils-chartres.fr/assets/img/og/comparer.jpg">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/josefin-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className+=" js"</script>
@@ -45,12 +49,60 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Pourquoi déduire l'inflation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les prix augmentent d'année en année : 1 € d'aujourd'hui n'achète plus ce qu'il achetait en 2000. En déduisant l'inflation (indice des prix de l'Insee), on mesure l'évolution du pouvoir d'achat, et pas seulement du prix. L'option est décochée par défaut : cochez-la pour lire les rendements réels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment est calculé le rendement annuel moyen ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est le taux de croissance annualisé sur la période choisie : le taux constant qui, appliqué chaque année, donnerait le même résultat final que les rendements réellement observés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi l'échelle logarithmique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle rend lisibles des courbes très différentes sur un même graphique : à chaque graduation, la valeur double ou presque. Vous pouvez repasser en échelle linéaire à tout moment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ces résultats sont-ils garantis ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le simulateur applique un rendement moyen constant, ce qui ne se produit jamais en réalité : les bonnes et les mauvaises années alternent. Les performances passées ne préjugent pas des performances futures, et cet outil n'est pas un conseil en investissement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D'où viennent les données ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Des sources citées en bas de page (LBMA, Insee, Notaires-Insee, Euronext…). Certaines séries (immobilier, Livret A, CAC 40 de 2002 à 2007) sont des estimations arrondies, signalées par le signe ≈."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header" id="haut">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Godot &amp; Fils Chartres, accueil">
+      <a class="brand" href="./" aria-label="Godot &amp; Fils Chartres, accueil">
         <img src="assets/img/logo-blanc.png" width="650" height="133" alt="Godot &amp; Fils">
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
@@ -81,7 +133,7 @@
     <section class="page-hero service-hero">
       <div class="container service-hero-grid">
         <div>
-          <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> <span>Comparer les placements</span></nav>
+          <nav class="crumbs" aria-label="Fil d'Ariane"><a href="./">Accueil</a> <span aria-hidden="true">/</span> <span>Comparer les placements</span></nav>
           <p class="eyebrow">Comparateur</p>
           <h1>Comparer l'or aux autres placements.</h1>
           <p class="lead">Or, actions américaines et françaises, immobilier et Livret A : leurs courbes depuis 2000, avec l'option « inflation déduite » pour lire le pouvoir d'achat réel, et ce que deviendrait votre capital selon le rendement annuel moyen de chacun.</p>
@@ -255,7 +307,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a class="brand brand-footer" href="index.html">
+        <a class="brand brand-footer" href="./">
           <img src="assets/img/logo-blanc.png" width="650" height="133" alt="Godot &amp; Fils">
         </a>
         <p>Achat et vente d'or, d'argent et de métaux précieux. Bureau de change.</p>

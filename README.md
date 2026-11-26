@@ -89,11 +89,12 @@ puis ouvrir http://localhost:8000
 - Pour la mettre à jour : `python3 tools/geo/import-agences.py`, puis `cd tools/geo && npm install && node make-map.mjs`, puis `python3 tools/build.py`.
 - Les agences proches (moins de 20 km) partagent un point de la carte ; l'Île-de-France forme un seul point. Monaco, la Suisse, le Luxembourg et l'outre-mer sont listés sans point sur la carte.
 
-## Indexation (mode test)
+## Indexation
 
-Le site est volontairement **non indexable** tant que `INDEXABLE = False` dans `tools/build.py` : balise `noindex, nofollow` sur chaque page, `robots.txt` en `Disallow: /`, en-tête `X-Robots-Tag` (via `vercel.json`) et aucun sitemap.
-Pour ouvrir le site aux moteurs de recherche : passer `INDEXABLE = True`, relancer `python3 tools/build.py` et déployer (sitemap, canoniques et `robots.txt` autorisant l'exploration sont alors générés ; la page Mentions légales reste en `noindex`).
+Le site est **indexable** (`INDEXABLE = True` dans `tools/build.py`) : balises `index, follow`, adresses canoniques, `sitemap.xml`, `robots.txt` autorisant l'exploration, données structurées (agence, services, fil d'Ariane, FAQ, site).
+Pour repasser en mode test (aucune indexation) : `INDEXABLE = False`, puis `python3 tools/build.py`.
 
-## Images de partage (Open Graph)
+## Hébergement Hostinger
 
-Chaque page a sa propre image 1200×630 (titre, photo, logo), dans `assets/img/og/`. Pour les régénérer après avoir changé un titre ou une photo : modifier la liste `PAGES` de `tools/make-og.mjs`, puis `node tools/make-og.mjs` (nécessite Playwright), puis `python3 tools/build.py`.
+`python3 tools/build.py` génère aussi un fichier `.htaccess` (Apache / LiteSpeed) : redirection HTTPS et vers `www.godotetfils-chartres.fr`, redirections 301 des anciennes adresses du site vers les nouvelles pages, page 404, compression, cache (1 an pour CSS/JS versionnés, 1 mois pour les images) et en-têtes de sécurité.
+Envoyer à la racine du site : tous les fichiers du dépôt sauf `tools/`, `api/`, `node_modules/` et `vercel.json` (réservé à Vercel). Le bloc « Cours en direct » ne s'affiche que si `/api/cours` répond (fonction à porter en PHP sur Hostinger).

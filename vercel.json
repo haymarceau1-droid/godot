@@ -1,4 +1,66 @@
 {
+  "redirects": [
+    {
+      "source": "/achat-vente-metaux-precieux-or-argent-28-chartres",
+      "destination": "/acheter-or.html",
+      "permanent": true
+    },
+    {
+      "source": "/achat-or-argent-bijoux-pieces-28-chartres",
+      "destination": "/vendre-or.html",
+      "permanent": true
+    },
+    {
+      "source": "/change-devises-internationales-coupures-28-chartres",
+      "destination": "/change.html",
+      "permanent": true
+    },
+    {
+      "source": "/numismatique-pieces-collection-28-chartres",
+      "destination": "/numismatique.html",
+      "permanent": true
+    },
+    {
+      "source": "/agences-reseau-maps-adresse-28-chartres",
+      "destination": "/la-maison.html",
+      "permanent": true
+    },
+    {
+      "source": "/article_popup_3_1_achetez-et-vendez-de-or-et-de-argent-a-chartres-avec-godot-fils_fr.html",
+      "destination": "/acheter-or.html",
+      "permanent": true
+    },
+    {
+      "source": "/article_1_1_pourquoi-comment-acheter-de-or-_fr.html",
+      "destination": "/pourquoi-investir-or.html",
+      "permanent": true
+    },
+    {
+      "source": "/avis-client-godot-et-fils-or-argent",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-agence-charte-godot-fils-28",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/mentions-legales-site-godot-fils-chartre-",
+      "destination": "/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/conditions-generales-d-utilisation.html",
+      "destination": "/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/gestion_des_cookies.html",
+      "destination": "/mentions-legales.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -18,10 +80,6 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
         }
       ]
     },
