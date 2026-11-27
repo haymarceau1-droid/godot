@@ -637,6 +637,7 @@
   function chart(metal) {
     var host = box.querySelector('[data-pchart="' + metal + '"]');
     var v = box.querySelector('[data-var="' + metal + '"]');
+    if (!host || !v) return;
     var hist = data && data.history && data.history[metal];
     if (!hist || hist.length < 2) {
       host.innerHTML = '<div class="pc-empty">Courbe indisponible pour le moment</div>'; v.textContent = ''; v.className = 'price-var';
@@ -680,9 +681,12 @@
   function render() {
     if (!data) return;
     set('or-g', nf2.format(data.or.eur_g)); set('or-oz', nf2.format(data.or.eur_oz));
-    set('argent-g', nf2.format(data.argent.eur_g)); set('argent-oz', nf2.format(data.argent.eur_oz));
-    timeEl.textContent = 'Mis à jour à ' + tf.format(new Date(data.updatedAt)) + ' · actualisation automatique';
-    chart('or'); chart('argent');
+    if (data.argent) { set('argent-g', nf2.format(data.argent.eur_g)); set('argent-oz', nf2.format(data.argent.eur_oz)); }
+    var up = new Date(data.updatedAt);
+    timeEl.textContent = 'Cours du ' + up.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + tf.format(up) + ' · actualisation automatique';
+    var err = box.querySelector('[data-prices-error]'), grid = box.querySelector('[data-prices-grid]');
+    if (err) err.hidden = true; if (grid) grid.hidden = false;
+    chart('or'); if (box.querySelector('[data-pchart="argent"]')) chart('argent');
     var src = box.querySelector('[data-source]');
     if (src) src.textContent = 'Source : cours instantané gold-api.com · historique ' + ((range === '1d' || range === '7d') ? 'Yahoo Finance (contrats à terme, taux de change du moment)' : 'Stooq / Yahoo Finance') + ' · taux de change BCE (Frankfurter).';
     box.hidden = false;
@@ -693,11 +697,16 @@
     fetch('/api/cours?range=' + asked, { headers: { accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
-        if (!d || !d.or || !d.argent) throw new Error('format');
+        if (!d || !d.or) throw new Error('format');
         if (asked !== range) return;
         data = d; render();
       })
-      .catch(function (e) { if (window.console) console.debug('cours', e); });
+      .catch(function (e) {
+        if (window.console) console.debug('cours', e);
+        // Flux indisponible : on l'indique clairement, sans rien inventer
+        var err = box.querySelector('[data-prices-error]'), grid = box.querySelector('[data-prices-grid]');
+        if (err && !data) { err.hidden = false; if (grid) grid.hidden = true; timeEl.textContent = 'Cours indisponible'; box.hidden = false; }
+      });
   }
 
   Array.prototype.forEach.call(box.querySelectorAll('[data-range]'), function (btn) {

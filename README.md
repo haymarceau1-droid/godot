@@ -109,3 +109,9 @@ Tant que `MAINTENANCE = True` dans `tools/build.py`, `python3 tools/build.py` g�
 ## Branche « sans maintenance » (hébergement temporaire)
 
 Cette branche a `MAINTENANCE = False` (aucun mot de passe), `INDEXABLE = False` (noindex, `robots.txt` en `Disallow: /`, pas de sitemap : pour ne pas faire indexer l'adresse temporaire) et `FORCE_DOMAIN = False` (pas de redirection vers godotetfils-chartres.fr). Pour le passage en production sur le vrai domaine : `FORCE_DOMAIN = True` et `INDEXABLE = True`, puis `python3 tools/build.py`.
+
+## Refonte éditoriale (branche sans maintenance)
+
+Cette branche applique le rapport éditorial du 26 novembre 2026 : trois métiers (or d'investissement, rachat de bijoux en or, bureau de change), une page « Comprendre l'or physique », et le retrait de l'argent, de la numismatique, du comparateur et de la page « Pourquoi investir » (redirections 301/410 dans `.htaccess` et `vercel.json`).
+- **Tarifs** : à renseigner dans `tools/tarifs.json` (prix d'achat et de reprise par référence, prix de reprise des bijoux par titre, date de relevé). Tant qu'une valeur est vide, la page affiche un repère jaune « à renseigner ».
+- **Repères « à renseigner / à compléter »** (en jaune) : règlement effectivement utilisé, justificatifs remis à l'achat, adresse e-mail, médiateur, mention d'autorisation du change manuel (REGAFI), finalités RGPD.

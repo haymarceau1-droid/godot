@@ -18,15 +18,19 @@ RewriteRule ^index\.html$ / [L,R=301]
 RedirectMatch 301 ^/achat-vente-metaux-precieux-or-argent-28-chartres$ /acheter-or.html
 RedirectMatch 301 ^/achat-or-argent-bijoux-pieces-28-chartres$ /vendre-or.html
 RedirectMatch 301 ^/change-devises-internationales-coupures-28-chartres$ /change.html
-RedirectMatch 301 ^/numismatique-pieces-collection-28-chartres$ /numismatique.html
+RedirectMatch 410 ^/numismatique-pieces-collection-28-chartres$
 RedirectMatch 301 ^/agences-reseau-maps-adresse-28-chartres$ /la-maison.html
 RedirectMatch 301 ^/article_popup_3_1_achetez-et-vendez-de-or-et-de-argent-a-chartres-avec-godot-fils_fr.html$ /acheter-or.html
-RedirectMatch 301 ^/article_1_1_pourquoi-comment-acheter-de-or-_fr.html$ /pourquoi-investir-or.html
+RedirectMatch 301 ^/article_1_1_pourquoi-comment-acheter-de-or-_fr.html$ /comprendre-or-physique.html
 RedirectMatch 301 ^/avis-client-godot-et-fils-or-argent$ /
 RedirectMatch 301 ^/contact-agence-charte-godot-fils-28$ /contact.html
 RedirectMatch 301 ^/mentions-legales-site-godot-fils-chartre-$ /mentions-legales.html
 RedirectMatch 301 ^/conditions-generales-d-utilisation.html$ /mentions-legales.html
 RedirectMatch 301 ^/gestion_des_cookies.html$ /mentions-legales.html
+RedirectMatch 301 ^/pourquoi-investir-or.html$ /comprendre-or-physique.html
+RedirectMatch 410 ^/numismatique.html$
+RedirectMatch 410 ^/argent-bijoux.html$
+RedirectMatch 410 ^/comparer.html$
 
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"

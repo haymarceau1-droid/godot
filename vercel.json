@@ -16,11 +16,6 @@
       "permanent": true
     },
     {
-      "source": "/numismatique-pieces-collection-28-chartres",
-      "destination": "/numismatique.html",
-      "permanent": true
-    },
-    {
       "source": "/agences-reseau-maps-adresse-28-chartres",
       "destination": "/la-maison.html",
       "permanent": true
@@ -32,7 +27,7 @@
     },
     {
       "source": "/article_1_1_pourquoi-comment-acheter-de-or-_fr.html",
-      "destination": "/pourquoi-investir-or.html",
+      "destination": "/comprendre-or-physique.html",
       "permanent": true
     },
     {
@@ -58,6 +53,11 @@
     {
       "source": "/gestion_des_cookies.html",
       "destination": "/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/pourquoi-investir-or.html",
+      "destination": "/comprendre-or-physique.html",
       "permanent": true
     }
   ],

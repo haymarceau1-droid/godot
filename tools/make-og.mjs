@@ -12,17 +12,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const A = (p) => pathToFileURL(resolve(ROOT, "assets", p)).href;
 
 const PAGES = [
-  { slug: "index", eyebrow: "Chartres · 23 rue de la Pie", title: "Achat et vente d'or et d'argent à Chartres", sub: "Estimation gratuite, sans engagement et sans rendez-vous", img: "img/devanture.webp", pos: "62% 50%" },
-  { slug: "vendre-or", eyebrow: "Rachat à Chartres", title: "Vendre son or et son argent", sub: "Bijoux, pièces, lingots : estimation gratuite sous vos yeux", img: "img/or-pieces-lingots-gros-plan.webp", pos: "50% 50%" },
-  { slug: "acheter-or", eyebrow: "Or et argent d'investissement", title: "Acheter pièces et lingots d'or et d'argent", sub: "Napoléon, Krugerrand, Maple Leaf, Philharmonique…", img: "img/or-lingots-pieces.webp", pos: "50% 50%" },
-  { slug: "numismatique", eyebrow: "Pièces de collection", title: "Numismatique : faites estimer vos pièces", sub: "Valeur du métal et valeur de collection", img: "img/numismatique-pieces-anciennes.webp", pos: "40% 50%" },
-  { slug: "argent-bijoux", eyebrow: "Argent · Platine · Bijoux", title: "Argenterie, platine et bijoux anciens", sub: "Estimation gratuite et sans engagement", img: "img/argent-lingot-100-onces.webp", pos: "50% 50%" },
-  { slug: "change", eyebrow: "Bureau de change", title: "Changer vos devises à Chartres", sub: "Achat et vente de devises étrangères", img: "img/change-billets-devises.webp", pos: "50% 50%" },
-  { slug: "pourquoi-investir-or", eyebrow: "Information générale", title: "Pourquoi investir dans l'or ?", sub: "Rendements, inflation et risques, chiffres à l'appui", img: "img/or-lingots-gros-plan.webp", pos: "50% 50%" },
-  { slug: "comparer", eyebrow: "Comparateur", title: "Comparer l'or, les actions, l'immobilier", sub: "Courbes depuis 2000 et simulateur de capital", img: "img/argent-lingotins.webp", pos: "50% 50%" },
-  { slug: "la-maison", eyebrow: "La maison", title: "Godot & Fils, un réseau de 125 agences", sub: "Négoce de métaux précieux", img: "img/agence-facade.webp", pos: "50% 50%" },
-  { slug: "faq", eyebrow: "Questions fréquentes", title: "Vous vous posez des questions ?", sub: "Estimation, documents, prix, change", img: "img/agence-accueil.webp", pos: "50% 50%" },
-  { slug: "contact", eyebrow: "Contact et accès", title: "Nous rendre visite à Chartres", sub: "23 rue de la Pie · 02 37 83 49 77", img: "img/agence-facade.webp", pos: "50% 50%" },
+  { slug: "index", eyebrow: "Chartres · 23 rue de la Pie", title: "Godot & Fils Chartres", sub: "Or d'investissement, rachat de bijoux en or et change de devises", img: "img/devanture.webp", pos: "62% 50%" },
+  { slug: "acheter-or", eyebrow: "Or d'investissement", title: "Acheter ou revendre de l'or d'investissement", sub: "Pièces, lingotins et lingots d'or à Chartres", img: "img/or-lingots-pieces.webp", pos: "50% 50%" },
+  { slug: "vendre-or", eyebrow: "Rachat à Chartres", title: "Rachat de bijoux en or", sub: "Contrôle de la teneur en or et pesée devant vous", img: "img/agence-accueil.webp", pos: "50% 50%" },
+  { slug: "change", eyebrow: "Bureau de change", title: "Changer vos devises à Chartres", sub: "Achat et revente de devises en espèces", img: "img/change-billets-devises.webp", pos: "50% 50%" },
+  { slug: "comprendre-or-physique", eyebrow: "Information", title: "Comprendre l'or physique", sub: "Poids d'or fin, prime, écart achat-revente, justificatifs", img: "img/or-lingots-gros-plan.webp", pos: "50% 50%" },
+  { slug: "la-maison", eyebrow: "L'agence", title: "L'agence Godot & Fils de Chartres", sub: "Accueil, pesée devant vous et réseau", img: "img/agence-facade.webp", pos: "50% 50%" },
+  { slug: "faq", eyebrow: "Questions fréquentes", title: "Vous vous posez des questions ?", sub: "Venir à l'agence, bijoux, or, change", img: "img/agence-accueil.webp", pos: "50% 50%" },
+  { slug: "contact", eyebrow: "Contact et accès", title: "Venir à l'agence de Chartres", sub: "23 rue de la Pie · 02 37 83 49 77", img: "img/agence-facade.webp", pos: "50% 50%" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
