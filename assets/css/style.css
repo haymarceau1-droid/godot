@@ -1687,3 +1687,9 @@ h1, h2, h3 { letter-spacing: -0.05em; }
 .todo { background: #fff3c4; color: #5a4300; padding: 0 .35em; border-radius: 4px; font-size: .9em; }
 .section-dark .todo, .cta-band .todo { background: #4a3b10; color: #ffe9a6; }
 .prices-grid[hidden] { display: none; }
+.glossaire { margin: 0; display: grid; gap: 0; }
+.glossaire > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line-light); }
+.glossaire > div:last-child { border-bottom: 1px solid var(--line-light); }
+.glossaire dt { font-weight: 700; color: var(--text-2); }
+.glossaire dd { margin: 0; color: var(--text-2-muted); }
+@media (max-width: 600px) { .glossaire > div { grid-template-columns: 1fr; gap: .2rem; } }

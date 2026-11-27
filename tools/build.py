@@ -72,6 +72,12 @@ FAQ_G = {
   ("Puis-je revendre des pièces ou des lingots ?", "Oui. Apportez-les à l'agence avec leurs factures ou justificatifs si vous les avez. Nous vous indiquons le prix de reprise de la référence et le montant net après taxes et frais éventuels."),
   ("Quels justificatifs conserver ?", "Conservez vos factures et les documents qui permettent d'établir l'origine, la date et le prix d'acquisition de vos pièces ou lingots : ils peuvent être utiles à la revente, notamment pour la fiscalité applicable."),
  ],
+ "comprendre": [
+  ("Quelle différence entre carats et titre ?", "Aucune sur le fond : les deux expriment la part d'or pur d'un alliage. Le carat la donne sur 24 parts (18 carats = 75 % d'or pur) et le titre en millièmes (750 ‰). Le carat de l'or n'a rien à voir avec celui des diamants, qui mesure un poids."),
+  ("Pourquoi le prix de l'or change-t-il d'un jour à l'autre ?", "Le cours de l'or est fixé en continu sur les marchés internationaux, en dollars, par l'offre et la demande mondiales. Il varie aussi en euros selon le taux de change. Il peut donc changer au cours d'une même journée, et personne ne peut le prédire."),
+  ("Pourquoi le prix de reprise est-il inférieur au prix d'achat ?", "Le prix d'achat d'une pièce ou d'un lingot comprend une prime, et le prix de reprise est établi séparément : l'écart achat-revente existe même si le cours de l'or n'a pas bougé. Le prix payé à l'achat peut donc être supérieur au montant obtenu à la revente."),
+  ("Mon bijou a un poinçon : cela suffit-il à connaître sa valeur ?", "Non. Le poinçon renseigne sur le titre de l'or, pas sur le poids d'or d'un bijou qui comporte des pierres ou d'autres éléments. Nous contrôlons la teneur en or et pesons le bijou avant de vous indiquer le prix."),
+ ],
  "change": [
   ("Quelles devises sont disponibles ?", "Les devises disponibles varient. Appelez-nous avant de venir pour confirmer la devise et la coupure dont vous avez besoin, au 02 37 83 49 77."),
   ("Quel montant vais-je recevoir ?", "Indiquez-nous la devise, le sens de l'échange et le montant souhaité. Nous vous communiquons le taux appliqué et le montant final avant votre accord."),
@@ -253,6 +259,7 @@ FAQ_PAGES = {
     "acheter-or.html": FAQ_G["or"] + FAQ_G["venir"][1:2],
     "vendre-or.html": FAQ_G["bijoux"] + FAQ_G["venir"][1:2],
     "change.html": FAQ_G["change"],
+    "comprendre-or-physique.html": FAQ_G["comprendre"],
 }
 
 def page(slug, title, desc, body, ld=None, cta=True, noindex=False):
@@ -1001,25 +1008,106 @@ page("change.html", "Bureau de change à Chartres", "Bureau de change à Chartre
 
 # ---------------------------------------------------------------- COMPRENDRE L'OR PHYSIQUE
 comprendre = service_hero("Comprendre l'or physique", "Information", "Comprendre l'or physique",
-    "Ce qui fait le prix d'une pièce ou d'un lingot, ce qui distingue l'achat de la revente et ce qu'il faut conserver.",
-    "scale", [("scale", "Poids d'or fin", "Au cœur du prix"), ("receipt-euro", "Prime et écart", "Entre achat et revente"), ("file-certificate", "Justificatifs", "À conserver")]) + f'''
+    "Carats, titre, poinçons, cours, offre et demande : comment fonctionne le prix de l'or, et ce qui explique qu'il varie d'un jour à l'autre et d'un produit à l'autre.",
+    "scale", [("scale", "Carats et titre", "La pureté de l'or"), ("shield-check", "Poinçons", "Ce qu'ils indiquent"), ("chart-line", "Prix qui varie", "Pourquoi et comment")]) + f'''
 
-    <section class="section">
-      <div class="container narrow">
+    <section class="section" id="carats">
+      <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Le prix</p>
-          <h2>Poids d'or fin, cours et prime</h2>
-          <p>Le prix d'une pièce ou d'un lingot dépend notamment du poids d'or fin, du cours du métal et de la prime propre au produit. Le prix payé à l'achat peut être supérieur au montant obtenu à la revente, même si le cours n'a pas changé.</p>
+          <p class="eyebrow">Les carats et le titre</p>
+          <h2>Or 18 carats, 14 carats, 9 carats : quelle différence ?</h2>
+          <p>L'or pur (24 carats) est un métal mou. On l'allie à d'autres métaux (cuivre, argent, palladium…) pour le rendre plus résistant et lui donner sa couleur. Le <strong>carat</strong> indique la part d'or pur dans l'alliage, sur 24 parts. Le <strong>titre</strong> exprime la même chose en millièmes (‰). Ne le confondez pas avec le carat des diamants, qui mesure un poids.</p>
         </header>
-        <div class="cards-feature">
-          {feature("scale", "Le poids d'or fin", "C'est la quantité d'or pur contenue dans la pièce ou le lingot. Nous l'indiquons pour chaque référence.")}
-          {feature("chart-line", "Le cours du métal", "Il fluctue. Le cours de référence est affiché sur la page d'accueil ; les tarifs de l'agence sont présentés séparément.")}
-          {feature("receipt-euro", "La prime et l'écart achat-revente", "La prime dépend du produit. Le prix d'achat et le prix de reprise d'une même référence sont différents.")}
+        <div class="split split-top">
+          <div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Carats, titre et teneur en or pur</caption>
+                <thead><tr><th scope="col">Carats</th><th scope="col">Titre</th><th scope="col">Part d'or pur</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">24 carats</th><td>999 ‰</td><td>99,9 %</td></tr>
+                  <tr><th scope="row">22 carats</th><td>916 ‰</td><td>91,6 %</td></tr>
+                  <tr><th scope="row">18 carats</th><td>750 ‰</td><td>75 %</td></tr>
+                  <tr><th scope="row">14 carats</th><td>585 ‰</td><td>58,5 %</td></tr>
+                  <tr><th scope="row">9 carats</th><td>375 ‰</td><td>37,5 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Les pièces ont aussi un titre : 900 ‰ pour le 20 francs or, 916,7 ‰ pour le Souverain et le Krugerrand, 999,9 ‰ pour le Maple Leaf et le Philharmonique.</p>
+          </div>
+          <div class="split-copy">
+            <h3>Pourquoi cela change le prix</h3>
+            <p>Plus le titre est élevé, plus l'objet contient d'or pur, donc plus il vaut pour son métal. C'est le <strong>poids d'or fin</strong> qui compte : le poids de l'objet multiplié par son titre.</p>
+            <p><strong>Exemple.</strong> Un bijou de 10 g en or 18 carats (750 ‰) contient 10 × 0,750 = <strong>7,5 g d'or fin</strong>. Le même poids en or 14 carats (585 ‰) n'en contient que 10 × 0,585 = <strong>5,85 g</strong>. À poids égal, le premier vaut donc davantage pour son métal.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-dark" id="poincons">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Les poinçons</p>
+          <h2>Ce que disent les petites marques sur un bijou</h2>
+          <p>Un poinçon est une marque gravée qui renseigne sur l'objet. Il aide à lire un bijou, mais il n'est qu'un indice : nous contrôlons toujours la teneur en or.</p>
+        </header>
+        <div class="cards">
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:shield-check]]</div><h3>Le poinçon de garantie</h3><p>Il indique le titre de l'or. En France, la tête d'aigle correspond à l'or 750 ‰ (18 carats). D'autres poinçons existent selon le titre et l'époque.</p></article>
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:id]]</div><h3>Le poinçon de maître</h3><p>Il identifie le fabricant ou l'artisan (en France, une forme losange pour l'or, avec des initiales). Il renseigne sur l'origine, pas sur la quantité d'or.</p></article>
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:eye-check]]</div><h3>Chiffres et lettres</h3><p>Sur des bijoux étrangers ou récents, on lit souvent « 750 », « 585 » ou « 18K », « 14K ». Ce sont des indications de titre ou de carats, à vérifier.</p></article>
+        </div>
+        <p class="note-light">Un bijou ancien, usé ou sans poinçon peut être présenté : nous vérifions sur place la teneur en or avant de proposer un prix. Le poinçon indique un titre, il ne dit pas combien pèse l'or d'un objet qui comporte des pierres ou d'autres éléments.</p>
+      </div>
+    </section>
+
+    <section class="section" id="prix">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Pourquoi le prix varie</p>
+          <h2>Le cours de l'or, l'offre et la demande</h2>
+          <p>L'or ne cote pas un prix unique et fixe : son cours est établi en continu sur les marchés internationaux, en dollars, pour une once troy (31,1 g). Il change donc au fil des jours, et même de la journée.</p>
+        </header>
+        <div class="cards-feature">
+          {feature("scale", "L'offre et la demande mondiales", "Quand les acheteurs sont plus nombreux que les vendeurs, le prix monte ; quand les vendeurs dominent, il baisse. La demande vient de la bijouterie, de l'investissement, de l'industrie et des banques centrales ; l'offre vient des mines et de l'or recyclé.")}
+          {feature("exchange", "Le change euro-dollar", "Le cours est exprimé en dollars. Pour l'afficher en euros, on applique le taux de change du moment : même si le cours en dollars ne bouge pas, le prix en euros peut varier.")}
+          {feature("chart-line", "Le contexte économique", "Les taux d'intérêt, l'inflation, la situation économique ou géopolitique modifient les anticipations des acheteurs et des vendeurs, donc l'offre et la demande. Personne ne peut prédire ces variations.")}
+          {feature("receipt-euro", "La prime et l'écart achat-revente", "À l'agence, le prix d'un produit ne se limite pas au cours : la prime (frappe, fabrication, disponibilité, demande pour cette référence) s'y ajoute et peut elle-même varier. Le prix d'achat et le prix de reprise d'une même référence sont différents.")}
+        </div>
+        <aside class="notice notice-light">Le cours de l'or fluctue. Le prix obtenu à la revente peut être inférieur au prix payé à l'achat, même si le cours n'a pas changé. Le cours de référence est affiché sur la <a href="./#cours">page d'accueil</a> ; les tarifs de l'agence sont présentés séparément.</aside>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="calcul">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">En pratique</p>
+          <h2>Comment est calculé le prix d'un bijou, d'une pièce, d'un lingot</h2>
+        </header>
+        <div class="cards">
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:diamond]]</div><h3>Un bijou en or</h3><p>Nous contrôlons la teneur, pesons le bijou, et appliquons le prix de reprise de son titre au poids de métal retenu. Les pierres et éléments non précieux sont déduits. Le montant net vous est indiqué avant de décider.</p></article>
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:coins]]</div><h3>Une pièce d'or</h3><p>Son prix dépend de son poids d'or fin, du cours du jour et de sa prime, qui varie selon la référence et la demande. Une même quantité d'or peut donc coûter plus ou moins cher selon la pièce.</p></article>
+          <article class="card card-dark"><div class="card-icon" aria-hidden="true">[[icon:scale]]</div><h3>Un lingot ou un lingotin</h3><p>Son prix suit le poids d'or fin et le cours, avec une prime propre au format. Le prix par gramme d'or fin peut différer d'un format à l'autre : nous vous indiquons le prix de chaque référence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="glossaire">
+      <div class="container narrow">
+        <header class="section-head"><p class="eyebrow">Les mots à connaître</p><h2>Petit lexique</h2></header>
+        <dl class="glossaire">
+          <div><dt>Carat</dt><dd>Part d'or pur sur 24 parts (18 carats = 18/24 = 75 %). Rien à voir avec le carat des diamants.</dd></div>
+          <div><dt>Titre (‰)</dt><dd>Part d'or pur en millièmes : 750 ‰ signifie 750 g d'or pur pour 1 000 g d'alliage.</dd></div>
+          <div><dt>Poinçon</dt><dd>Marque gravée sur un bijou : garantie du titre, signature du fabricant.</dd></div>
+          <div><dt>Or fin</dt><dd>Quantité d'or pur contenue dans un objet : son poids multiplié par son titre.</dd></div>
+          <div><dt>Once troy</dt><dd>Unité de poids des métaux précieux : 31,1035 g. Le cours de l'or est donné pour une once.</dd></div>
+          <div><dt>Cours</dt><dd>Prix de marché de l'or pur, qui varie en continu avec l'offre et la demande.</dd></div>
+          <div><dt>Prime</dt><dd>Supplément de prix d'une pièce ou d'un lingot par rapport à son or fin au cours du jour.</dd></div>
+          <div><dt>Écart achat-revente</dt><dd>Différence entre le prix auquel on achète un produit et celui auquel on le revend.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="justificatifs">
       <div class="container narrow">
         <header class="section-head">
           <p class="eyebrow">À savoir</p>
@@ -1031,10 +1119,12 @@ comprendre = service_hero("Comprendre l'or physique", "Information", "Comprendre
           <li>Conservez vos factures et les documents qui permettent d'identifier vos pièces ou lingots : ils établissent l'origine, la date et le prix d'acquisition.</li>
           <li>La fiscalité de la revente dépend notamment de ces justificatifs et de la durée de détention : renseignez-vous auprès de l'administration fiscale ou d'un professionnel.</li>
         </ul>
-        <aside class="notice">Nous vous renseignons sur les produits et les conditions de transaction. Les informations du site sont générales et ne constituent ni une recommandation d'investissement personnalisée ni un conseil fiscal.</aside>
-        <p class="mt"><a class="btn btn-gold" href="acheter-or.html">Voir l'or d'investissement à l'agence</a></p>
+        <aside class="notice">Ces explications sont générales. Nous vous renseignons sur les produits et les conditions de transaction ; les informations du site ne constituent ni une recommandation d'investissement personnalisée ni un conseil fiscal.</aside>
+        <p class="mt"><a class="btn btn-gold" href="acheter-or.html">Or d'investissement</a> <a class="btn btn-ghost" href="vendre-or.html">Rachat de bijoux en or</a></p>
       </div>
-    </section>'''
+    </section>
+
+{faq_section("Questions sur le prix de l'or", FAQ_G["comprendre"], cls="")}'''
 page("comprendre-or-physique.html", "Comprendre l'or physique", "Comprendre l'or physique.", comprendre)
 
 # ---------------------------------------------------------------- LA MAISON
