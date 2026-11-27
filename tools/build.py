@@ -572,7 +572,7 @@ home = f'''    <section class="hero hero-photo">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Or d'investissement · Bijoux en or · Change</p>
-          <h1>Godot &amp; Fils <em>Chartres</em></h1>
+          <h1>Votre or et votre argent estimés à leur <em>juste valeur</em>, au cœur de Chartres.</h1>
           <p class="lead">Achat et vente de pièces et lingots d'or, rachat de bijoux en or et change de devises. Retrouvez-nous au 23 rue de la Pie, dans le centre de Chartres.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="contact.html">Venir à l'agence</a>
