@@ -291,7 +291,7 @@
         <header class="prices-head">
           <div>
             <p class="eyebrow">Cours de référence</p>
-            <h2 id="cours-title">Cours de référence de l'or</h2>
+            <h2 id="cours-title">Cours de référence de l'or et de l'argent</h2>
             <p class="prices-live"><span class="dot" aria-hidden="true"></span><span data-prices-time>Mise à jour…</span></p>
           </div>
           <div class="seg" role="group" aria-label="Période de la courbe">
@@ -302,18 +302,24 @@
             <button type="button" data-range="5y" class="is-on" aria-pressed="true">5 ans</button>
           </div>
         </header>
-        <p class="prices-intro">Prix de marché de l'or fin en euros. Les tarifs d'achat et de rachat de l'agence sont communiqués à l'agence.</p>
+        <p class="prices-intro">Prix de marché de l'or fin et de l'argent fin en euros. Les tarifs d'achat et de rachat de l'agence sont communiqués à l'agence.</p>
         <p class="prices-error" data-prices-error hidden>Le cours de référence est momentanément indisponible. Les prix de l'agence sont communiqués à l'agence.</p>
-        <div class="prices-grid prices-grid-1" aria-live="polite" data-prices-grid>
+        <div class="prices-grid" aria-live="polite" data-prices-grid>
           <article class="price-card" data-metal="or">
             <h3><span class="sw" style="--c:#e2ab45"></span>Or fin</h3>
             <p class="price-main"><strong data-p="or-g">—</strong><span>€ / gramme</span><em class="price-var" data-var="or"></em></p>
             <p class="price-sub"><span data-p="or-oz">—</span> € l'once troy</p>
             <div class="price-chart" data-pchart="or" role="img" aria-label="Évolution du cours de l'or"></div>
           </article>
+          <article class="price-card" data-metal="argent">
+            <h3><span class="sw" style="--c:#cfd3d8"></span>Argent fin</h3>
+            <p class="price-main"><strong data-p="argent-g">—</strong><span>€ / gramme</span><em class="price-var" data-var="argent"></em></p>
+            <p class="price-sub"><span data-p="argent-oz">—</span> € l'once troy</p>
+            <div class="price-chart" data-pchart="argent" role="img" aria-label="Évolution du cours de l'argent"></div>
+          </article>
         </div>
         <p class="price-source" data-source>Source : cours instantané gold-api.com · historique Yahoo Finance · taux de change BCE (Frankfurter).</p>
-        <p class="note prices-note">Historique du cours de l'or en euros. Les performances passées ne préjugent pas des performances futures. Les prix de transaction incluent des éléments qui ne figurent pas dans ce cours. Le cours de l'or fluctue : le prix obtenu à la revente peut être inférieur au prix payé à l'achat.</p>
+        <p class="note prices-note">Historique des cours de l'or et de l'argent en euros. Les performances passées ne préjugent pas des performances futures. Les prix de transaction incluent des éléments qui ne figurent pas dans ce cours. Les cours fluctuent : le prix obtenu à la revente peut être inférieur au prix payé à l'achat.</p>
         <p class="mt"><a class="btn btn-gold" href="acheter-or.html">Or d'investissement à l'agence</a></p>
       </div>
     </section>

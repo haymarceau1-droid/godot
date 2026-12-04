@@ -1,10 +1,10 @@
 <?php
-// Cours de l'or en euros, avec historique : version PHP de api/cours.js pour l'hébergement Apache / LiteSpeed (Hostinger).
+// Cours de l'or et de l'argent en euros, avec historique : version PHP de api/cours.js pour l'hébergement Apache / LiteSpeed (Hostinger).
 // Appelé par le site sur /api/cours?range=1d|7d|1m|1y|5y (réécrit vers ce fichier par .htaccess).
 // Le navigateur ne contacte que ce site ; les sources sont interrogées côté serveur, sans clé :
-//   - cours instantané : gold-api.com (XAU en dollars)
+//   - cours instantané : gold-api.com (XAU et XAG en dollars)
 //   - taux dollar → euro : Frankfurter (BCE), secours open.er-api.com
-//   - historique : Yahoo Finance (contrat à terme sur l'or « GC=F », en dollars)
+//   - historique : Yahoo Finance (contrats à terme « GC=F » or et « SI=F » argent, en dollars)
 // Réponse mise en cache 60 secondes (fichier temporaire) pour ne pas solliciter les sources à chaque visite.
 
 const OZ = 31.1034768;       // grammes dans une once troy
@@ -83,7 +83,7 @@ function sample_points($pts) {
 }
 
 // Historique Yahoo Finance : [[timestamp, prix_usd_once], ...]
-function yahoo_history($range, $now) {
+function yahoo_history($sym, $range, $now) {
     switch ($range) {
         case '1d': $q = 'range=1d&interval=5m'; break;
         case '7d': $q = 'period1=' . ($now - 7 * 86400) . '&period2=' . $now . '&interval=60m'; break;
@@ -91,7 +91,7 @@ function yahoo_history($range, $now) {
         case '1y': $q = 'period1=' . ($now - 366 * 86400) . '&period2=' . $now . '&interval=1d'; break;
         default:   $q = 'period1=' . ($now - 1827 * 86400) . '&period2=' . $now . '&interval=1wk';
     }
-    $y = http_get('https://query1.finance.yahoo.com/v8/finance/chart/GC=F?' . $q, 9);
+    $y = http_get('https://query1.finance.yahoo.com/v8/finance/chart/' . $sym . '?' . $q, 9);
     $r = $y['chart']['result'][0] ?? null;
     if (!$r || empty($r['timestamp']) || empty($r['indicators']['quote'][0]['close'])) return null;
     $out = [];
@@ -103,37 +103,43 @@ function yahoo_history($range, $now) {
 }
 
 $now = time();
-$live = http_get('https://api.gold-api.com/price/XAU');
+$liveAu = http_get('https://api.gold-api.com/price/XAU');
+$liveAg = http_get('https://api.gold-api.com/price/XAG');
 $rate = usd_eur();
-if (!isset($live['price']) || $live['price'] <= 0 || !$rate) {
+if (!isset($liveAu['price']) || $liveAu['price'] <= 0 || !$rate) {
     if (is_file($cache) && $now - filemtime($cache) < STALE_TTL) out(file_get_contents($cache), 200, 'no-store');
     out(json_encode(['error' => 'Cours momentanément indisponibles']), 502, 'no-store');
 }
 
-$usd = (float)$live['price'];
-$eurOz = $usd * $rate;
-$eurG = $eurOz / OZ;
+$intraday = ($range === '1d' || $range === '7d');
+$fx = $intraday ? null : fx_series($now - $RANGES[$range] * 86400, $now);
 
-// L'historique est facultatif : s'il échoue, le prix s'affiche quand même.
-$hist = null;
-$usdPts = yahoo_history($range, $now);
-if ($usdPts) {
-    $intraday = ($range === '1d' || $range === '7d');
-    $fx = $intraday ? null : fx_series($now - $RANGES[$range] * 86400, $now);
-    $pts = [];
-    foreach ($usdPts as [$t, $p]) {
-        $r = $intraday ? $rate : ($fx ? $fx($t) : $rate);
-        $v = $p * $r / OZ;
-        if ($v > 0) $pts[] = [$t, round($v, 4)];
+// Un métal : cours instantané converti en euros + historique (facultatif : s'il échoue, le prix s'affiche quand même).
+function metal($live, $sym, $range, $now, $rate, $fx, $intraday) {
+    if (!isset($live['price']) || $live['price'] <= 0) return [null, null];
+    $usd = (float)$live['price'];
+    $eurOz = $usd * $rate;
+    $eurG = $eurOz / OZ;
+    $hist = null;
+    $usdPts = yahoo_history($sym, $range, $now);
+    if ($usdPts) {
+        $pts = [];
+        foreach ($usdPts as [$t, $p]) {
+            $r = $intraday ? $rate : ($fx ? $fx($t) : $rate);
+            $v = $p * $r / OZ;
+            if ($v > 0) $pts[] = [$t, round($v, 4)];
+        }
+        $pts = sample_points($pts);
+        if ($pts) { $pts[count($pts) - 1] = [$now, round($eurG, 4)]; $hist = $pts; }  // la courbe se termine sur le cours instantané
     }
-    $pts = sample_points($pts);
-    if ($pts) { $pts[count($pts) - 1] = [$now, round($eurG, 4)]; $hist = $pts; }  // la courbe se termine sur le cours instantané
+    return [['usd_oz' => $usd, 'eur_oz' => $eurOz, 'eur_g' => $eurG], $hist];
 }
 
-$json = json_encode([
-    'updatedAt' => gmdate('c', $now), 'range' => $range, 'eur_usd' => $rate,
-    'or' => ['usd_oz' => $usd, 'eur_oz' => $eurOz, 'eur_g' => $eurG],
-    'history' => ['or' => $hist],
-], JSON_UNESCAPED_UNICODE);
+[$au, $histAu] = metal($liveAu, 'GC=F', $range, $now, $rate, $fx, $intraday);
+[$ag, $histAg] = metal($liveAg, 'SI=F', $range, $now, $rate, $fx, $intraday);
+
+$payload = ['updatedAt' => gmdate('c', $now), 'range' => $range, 'eur_usd' => $rate, 'or' => $au, 'history' => ['or' => $histAu]];
+if ($ag) { $payload['argent'] = $ag; $payload['history']['argent'] = $histAg; }
+$json = json_encode($payload, JSON_UNESCAPED_UNICODE);
 @file_put_contents($cache, $json, LOCK_EX);
 out($json);
