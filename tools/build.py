@@ -22,6 +22,7 @@ def _asset_version():
 
 ASSET_V = _asset_version()
 
+MAIL_REV = "moc.sliftetodog@sertrahc"   # adresse écrite à l'envers dans le HTML, reconstituée par JavaScript : protège contre les robots de collecte
 TEL, TEL_HREF = "02 37 83 49 77", "+33237834977"
 
 SERVICES = [
@@ -1205,6 +1206,18 @@ contact = hero("Contact", "Votre agence", "Venir à l'agence de Chartres",
       </div>
     </section>
 
+    <section class="section" id="ecrire">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow">Nous écrire</p>
+          <h2>Vous préférez nous écrire ?</h2>
+          <p>Vous pouvez nous envoyer dès à présent un mail pour nous poser n'importe quelle question. Si vous préférez nous écrire, veuillez vous adresser à cette adresse e-mail.</p>
+        </header>
+        <p class="mail-box"><a class="btn btn-gold" data-mail="{MAIL_REV}" href="#ecrire">Écrire à l'agence</a> <span class="mail-addr" data-mail-text="{MAIL_REV}">chartres (arobase) godotetfils (point) com</span></p>
+        <noscript><p class="note">L'adresse s'affiche avec JavaScript, pour limiter les messages indésirables. Vous pouvez aussi nous appeler au {TEL}.</p></noscript>
+      </div>
+    </section>
+
     <section class="section section-dark">
       <div class="container">
         <header class="section-head"><p class="eyebrow">Avant de venir</p><h2>Ce qu'il faut apporter selon votre démarche</h2></header>
@@ -1226,7 +1239,8 @@ legal = '''    <section class="legal">
         Siège social et agence : 23 rue de la Pie, 28000 Chartres — Tél. ''' + TEL + '''<br>
         SIREN : 891 686 370 · SIRET : 891 686 370 00018 · RCS Chartres 891 686 370<br>
         N° de TVA intracommunautaire : FR09 891686370<br>
-        Directeur de la publication : Yann Hay, président.</p>
+        Directeur de la publication : Yann Hay, président.<br>
+        Adresse électronique de contact : <span data-mail-text="moc.sliftetodog@sertrahc">chartres (arobase) godotetfils (point) com</span></p>
         <h2>Hébergement</h2>
         <p>Le site est hébergé par <strong>Hostinger International Ltd.</strong>, 61 Lordou Vironos Street, 6023 Larnaca, Chypre — <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a>.</p>
         <h2>Informations de prix</h2>
@@ -1234,7 +1248,7 @@ legal = '''    <section class="legal">
         <h2>Propriété intellectuelle</h2>
         <p>Sauf mention contraire, les textes, visuels et logos de ce site sont protégés par le droit de la propriété intellectuelle et leur reproduction nécessite une autorisation préalable. Certaines photographies sont diffusées sous licence ouverte et leurs crédits sont indiqués sur la page concernée ; leur réutilisation suit les conditions de ces licences.</p>
         <h2>Données personnelles</h2>
-        <p>Ce site ne comporte pas de formulaire de contact et n'utilise aucun cookie de mesure d'audience ni de publicité. Les polices sont hébergées sur le site. Le plan d'accès de la page Contact est fourni par Google Maps, qui peut déposer des cookies : il ne se charge qu'avec votre accord, que vous pouvez retirer à tout moment depuis « Gérer les cookies » en pied de page. Votre choix est conservé six mois dans le stockage de votre navigateur. Comme tout site, l'hébergeur enregistre des journaux techniques de connexion (adresse IP, date, page demandée), conservés pour la sécurité et le bon fonctionnement du site. Vous pouvez exercer vos droits d'accès, de rectification et d'effacement auprès de WINTHORPE STRATTON, 23 rue de la Pie, 28000 Chartres, et saisir la CNIL (cnil.fr) en cas de difficulté.</p>
+        <p>Ce site ne comporte pas de formulaire de contact : si vous nous écrivez par e-mail, votre adresse et votre message sont utilisés uniquement pour vous répondre. Il n'utilise aucun cookie de mesure d'audience ni de publicité. Les polices sont hébergées sur le site. Le plan d'accès de la page Contact est fourni par Google Maps, qui peut déposer des cookies : il ne se charge qu'avec votre accord, que vous pouvez retirer à tout moment depuis « Gérer les cookies » en pied de page. Votre choix est conservé six mois dans le stockage de votre navigateur. Comme tout site, l'hébergeur enregistre des journaux techniques de connexion (adresse IP, date, page demandée), conservés pour la sécurité et le bon fonctionnement du site. Vous pouvez exercer vos droits d'accès, de rectification et d'effacement auprès de WINTHORPE STRATTON, 23 rue de la Pie, 28000 Chartres, et saisir la CNIL (cnil.fr) en cas de difficulté.</p>
       </div>
     </section>'''
 page("mentions-legales.html", "Mentions légales — Godot &amp; Fils Chartres", "Mentions légales du site Godot & Fils Chartres.", legal, cta=False, noindex=True)

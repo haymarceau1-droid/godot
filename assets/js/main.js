@@ -755,3 +755,17 @@
   });
   zones.forEach(function (z) { io.observe(z); });
 })();
+
+// Adresse e-mail : écrite à l'envers dans le HTML et reconstituée ici, pour échapper aux robots de collecte (anti-spam)
+(function () {
+  var rev = function (s) { return s.split('').reverse().join(''); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mail]'), function (a) {
+    a.setAttribute('href', 'mailto:' + rev(a.getAttribute('data-mail')));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mail-text]'), function (el) {
+    var addr = rev(el.getAttribute('data-mail-text'));
+    var link = document.createElement('a');
+    link.href = 'mailto:' + addr; link.textContent = addr; link.className = 'mail-link';
+    el.textContent = ''; el.appendChild(link);
+  });
+})();
