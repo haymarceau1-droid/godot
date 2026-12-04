@@ -885,7 +885,7 @@ COINS = [
     ("Philharmonique (1 once)", "Autriche", "999,9 ‰", "31,1"),
 ]
 COIN_IMG = {"20 francs or Napoléon": "napoleon-20-francs", "Souverain": "souverain", "Krugerrand (1 once)": "krugerrand",
-            "Philharmonique (1 once)": "philharmonique"}
+            "Philharmonique (1 once)": "philharmonique", "Maple Leaf (1 once)": "maple-leaf"}
 _cred_path = os.path.join(ROOT, "tools", "pieces-credits.json")
 COIN_CREDITS = json.load(open(_cred_path, encoding="utf-8")) if os.path.exists(_cred_path) else {}
 
@@ -940,7 +940,7 @@ acheter = service_hero("Or d'investissement", "Pièces, lingotins et lingots", "
         </header>
         <div class="coin-grid">
 {coin_cards}
-          <article class="coin-card coin-card-text"><div class="medal"><strong>1 kg</strong><span>jusqu'à 5 g</span></div><h3>Lingots et lingotins</h3><dl><div><dt>Formats</dt><dd>5, 10, 20, 50, 100, 250, 500 g et 1 kg</dd></div><div><dt>Fondeurs</dt><dd>Suisses</dd></div></dl></article>
+          <article class="coin-card coin-card-text"><div class="coin-photo"><img src="assets/img/pieces/lingot-metalor-50g.webp" width="360" height="360" loading="lazy" decoding="async" alt="Lingotin d'or de 50 g sous blister, fondeur suisse Metalor"></div><h3>Lingots et lingotins</h3><dl><div><dt>Formats</dt><dd>5, 10, 20, 50, 100, 250, 500 g et 1 kg</dd></div><div><dt>Fondeurs</dt><dd>Suisses</dd></div></dl></article>
         </div>
         <p class="note-light">D'autres références peuvent être disponibles, par exemple la Croix Suisse, l'Union Latine ou les pièces de 20 et 10 dollars US : demandez-nous.</p>
         {coin_credits()}
