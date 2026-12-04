@@ -830,27 +830,20 @@ vendre = service_hero("Rachat de bijoux en or", "Rachat à Chartres", "Faire est
       </div>
     </section>
 
-    <section class="section" id="tarifs">
+    <section class="section" id="prix">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">Prix de reprise</p>
-          <h2>Les prix de reprise des bijoux en or</h2>
-          <p>Le prix au gramme dépend du titre de l'or. Il s'applique au poids de métal retenu : lorsque le bijou comporte des pierres ou d'autres éléments, nous précisons le poids retenu.</p>
+          <h2>Un prix expliqué avant de décider</h2>
+          <p>Le prix de reprise dépend du titre de l'or et du poids de métal retenu. Il vous est communiqué à l'agence, avant votre décision, avec le montant net que vous recevrez. Lorsque le bijou comporte des pierres ou d'autres éléments, nous précisons le poids retenu.</p>
         </header>
         <div class="split split-top">
-          <div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <caption>Prix de reprise par titre d'or</caption>
-                <thead><tr><th scope="col">Titre</th><th scope="col">Prix de reprise</th></tr></thead>
-                <tbody>{JEWEL_ROWS}</tbody>
-              </table>
-            </div>
-            <p class="note">{maj_tarifs()} Prix en euros par gramme de métal retenu. Le montant net versé est confirmé au moment de l'offre.</p>
-          </div>
           <div class="split-copy">
             <p><strong>Comment nous examinons.</strong> Le poinçon est un indice : nous l'examinons lorsqu'il est présent, et nous contrôlons la teneur en or. Un bijou sans poinçon peut être présenté.</p>
             <p>Le cours de l'or fluctue. Le prix de reprise est communiqué avant votre décision et le montant net vous est indiqué avant toute signature.</p>
+          </div>
+          <div class="split-copy">
+            <p>Carats, titre, poinçons : pour comprendre ce qui fait la valeur d'un bijou en or, consultez <a class="text-link" href="comprendre-or-physique.html">Comprendre l'or physique</a>.</p>
           </div>
         </div>
       </div>
@@ -864,7 +857,7 @@ vendre = service_hero("Rachat de bijoux en or", "Rachat à Chartres", "Faire est
         </header>
         <ul class="checks checks-lg">
           <li>Si vous acceptez l'offre, nous établissons un <strong>contrat de rachat</strong> et vous en remettons un exemplaire.</li>
-          <li>Le règlement est effectué par <strong>chèque barré ou virement</strong> sur un compte à votre nom, conformément à la réglementation. <span class="todo">Mode de règlement effectivement utilisé : à confirmer par l'agence.</span></li>
+          <li>Le règlement est effectué par <strong>chèque barré ou virement</strong> sur un compte à votre nom, conformément à la réglementation.</li>
           <li>Après signature du contrat de rachat de vos bijoux, vous disposez de <strong>48 heures pour vous rétracter</strong>. Les modalités figurent sur le formulaire joint au contrat.</li>
         </ul>
         <aside class="notice"><strong>À prévoir :</strong> une pièce d'identité en cours de validité.</aside>
@@ -958,7 +951,7 @@ acheter = service_hero("Or d'investissement", "Pièces, lingotins et lingots", "
         <div class="split split-top mt">
           <div class="split-copy">
             <h3>Justificatifs</h3>
-            <p>Documents remis à l'achat : <span class="todo">à préciser par l'agence</span>. Conservez vos factures : elles permettent d'établir l'origine, la date et le prix d'acquisition. Le régime fiscal applicable à la revente dépend notamment de ces justificatifs et de la durée de détention.</p>
+            <p>Conservez vos factures : elles permettent d'établir l'origine, la date et le prix d'acquisition. Le régime fiscal applicable à la revente dépend notamment de ces justificatifs et de la durée de détention.</p>
           </div>
           <div class="split-copy">
             <p>Nous vous renseignons sur les produits et les conditions de transaction. Les informations du site sont générales et ne constituent ni une recommandation d'investissement personnalisée ni un conseil fiscal.</p>
@@ -1227,20 +1220,15 @@ legal = '''    <section class="legal">
         Siège social et agence : 23 rue de la Pie, 28000 Chartres — Tél. ''' + TEL + '''<br>
         SIREN : 891 686 370 · SIRET : 891 686 370 00018 · RCS Chartres 891 686 370<br>
         N° de TVA intracommunautaire : FR09 891686370<br>
-        Directeur de la publication : Yann Hay, président.<br>
-        Adresse électronique de contact : <span class="todo">à compléter</span></p>
+        Directeur de la publication : Yann Hay, président.</p>
         <h2>Hébergement</h2>
-        <p>Le site est hébergé par <strong>Hostinger International Ltd.</strong>, 61 Lordou Vironos Street, 6023 Larnaca, Chypre — <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a>. <span class="todo">Prestataire final à confirmer, téléphone à compléter.</span></p>
-        <h2>Change manuel</h2>
-        <p><span class="todo">Mention d'autorisation du change manuel (ACPR) à ajouter après vérification du libellé dans REGAFI.</span></p>
-        <h2>Réclamations et médiation</h2>
-        <p>Réclamation écrite : <span class="todo">adresse à compléter</span>. Médiateur de la consommation : <span class="todo">nom, adresse postale et site à compléter (périmètre à confirmer)</span>.</p>
+        <p>Le site est hébergé par <strong>Hostinger International Ltd.</strong>, 61 Lordou Vironos Street, 6023 Larnaca, Chypre — <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a>.</p>
         <h2>Informations de prix</h2>
         <p>Les cours de référence affichés sont des prix de marché indicatifs. Ils ne constituent pas les tarifs de l'agence, qui sont présentés séparément. Les informations du site sont générales et ne constituent ni une recommandation d'investissement personnalisée ni un conseil fiscal.</p>
         <h2>Propriété intellectuelle</h2>
         <p>Sauf mention contraire, les textes, visuels et logos de ce site sont protégés par le droit de la propriété intellectuelle et leur reproduction nécessite une autorisation préalable. Certaines photographies sont diffusées sous licence ouverte et leurs crédits sont indiqués sur la page concernée ; leur réutilisation suit les conditions de ces licences.</p>
         <h2>Données personnelles</h2>
-        <p>Ce site ne comporte pas de formulaire de contact et n'utilise aucun cookie de mesure d'audience ni de publicité. Les polices sont hébergées sur le site. Le plan d'accès de la page Contact est fourni par Google Maps, qui peut déposer des cookies : il ne se charge qu'avec votre accord, que vous pouvez retirer à tout moment depuis « Gérer les cookies » en pied de page. Comme tout site, l'hébergeur enregistre des journaux techniques de connexion (adresse IP, date, page demandée). <span class="todo">Finalités, bases légales, destinataires, durées et exercice des droits (CNIL) : à compléter selon les traitements réels.</span></p>
+        <p>Ce site ne comporte pas de formulaire de contact et n'utilise aucun cookie de mesure d'audience ni de publicité. Les polices sont hébergées sur le site. Le plan d'accès de la page Contact est fourni par Google Maps, qui peut déposer des cookies : il ne se charge qu'avec votre accord, que vous pouvez retirer à tout moment depuis « Gérer les cookies » en pied de page. Votre choix est conservé six mois dans le stockage de votre navigateur. Comme tout site, l'hébergeur enregistre des journaux techniques de connexion (adresse IP, date, page demandée), conservés pour la sécurité et le bon fonctionnement du site. Vous pouvez exercer vos droits d'accès, de rectification et d'effacement auprès de WINTHORPE STRATTON, 23 rue de la Pie, 28000 Chartres, et saisir la CNIL (cnil.fr) en cas de difficulté.</p>
       </div>
     </section>'''
 page("mentions-legales.html", "Mentions légales — Godot &amp; Fils Chartres", "Mentions légales du site Godot & Fils Chartres.", legal, cta=False, noindex=True)
