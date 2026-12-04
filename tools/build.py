@@ -217,7 +217,7 @@ def footer():
 
 SEO = {   # titres et descriptions par page ; le 3e élément ajoute le balisage Service
     "index.html": ("Godot &amp; Fils Chartres | Or d'investissement, bijoux, change",
-        "Agence Godot &amp; Fils à Chartres, 23 rue de la Pie : pièces et lingots d'or, rachat de bijoux en or et bureau de change. Du lundi au vendredi, sans rendez-vous.", None),
+        "Godot &amp; Fils à Chartres, 23 rue de la Pie : pièces et lingots d'or, rachat de bijoux en or et bureau de change. Du lundi au vendredi, sans rendez-vous.", None),
     "acheter-or.html": ("Acheter ou revendre de l'or d'investissement à Chartres",
         "Pièces, lingotins et lingots d'or à Chartres : poids d'or fin, formats disponibles et prix de chaque référence, à l'achat comme à la revente.", "Achat et revente d'or d'investissement"),
     "vendre-or.html": ("Rachat de bijoux en or à Chartres | Godot &amp; Fils",
