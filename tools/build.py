@@ -68,7 +68,7 @@ FAQ_G = {
  ],
  "or": [
   ("Quelle différence entre une pièce et un lingot ?", "Une pièce a un poids défini et plusieurs pièces permettent de fractionner un lot ; un lingot, plus lourd, se vend en bloc. La prime, et donc le prix par gramme d'or fin, peut différer d'un format à l'autre : nous vous indiquons le prix de chaque référence."),
-  ("Comment connaître le prix ?", "Le prix d'achat et le prix de reprise de chaque référence sont indiqués sur la page « Or d'investissement » avec leur date de mise à jour, et à l'agence. Le cours de l'or fluctue."),
+  ("Comment connaître le prix ?", "Le prix d'achat et le prix de reprise de chaque référence sont communiqués à l'agence, avant toute transaction. Le cours de l'or fluctue : le prix est confirmé au moment de l'échange."),
   ("Puis-je revendre des pièces ou des lingots ?", "Oui. Apportez-les à l'agence avec leurs factures ou justificatifs si vous les avez. Nous vous indiquons le prix de reprise de la référence et le montant net après taxes et frais éventuels."),
   ("Quels justificatifs conserver ?", "Conservez vos factures et les documents qui permettent d'établir l'origine, la date et le prix d'acquisition de vos pièces ou lingots : ils peuvent être utiles à la revente, notamment pour la fiscalité applicable."),
  ],
@@ -674,8 +674,8 @@ home = f'''    <section class="hero hero-photo">
             <button type="button" data-range="5y" class="is-on" aria-pressed="true">5 ans</button>
           </div>
         </header>
-        <p class="prices-intro">Prix de marché de l'or fin en euros. Les tarifs d'achat et de rachat de l'agence sont présentés séparément.</p>
-        <p class="prices-error" data-prices-error hidden>Le cours de référence est momentanément indisponible. Les prix de l'agence sont indiqués sur la page « Or d'investissement » et à l'agence.</p>
+        <p class="prices-intro">Prix de marché de l'or fin en euros. Les tarifs d'achat et de rachat de l'agence sont communiqués à l'agence.</p>
+        <p class="prices-error" data-prices-error hidden>Le cours de référence est momentanément indisponible. Les prix de l'agence sont communiqués à l'agence.</p>
         <div class="prices-grid prices-grid-1" aria-live="polite" data-prices-grid>
           <article class="price-card" data-metal="or">
             <h3><span class="sw" style="--c:#e2ab45"></span>Or fin</h3>
@@ -686,7 +686,7 @@ home = f'''    <section class="hero hero-photo">
         </div>
         <p class="price-source" data-source>Source : cours instantané gold-api.com · historique Stooq / Yahoo Finance · taux de change BCE (Frankfurter).</p>
         <p class="note prices-note">Historique du cours de l'or en euros. Les performances passées ne préjugent pas des performances futures. Les prix de transaction incluent des éléments qui ne figurent pas dans ce cours. Le cours de l'or fluctue : le prix obtenu à la revente peut être inférieur au prix payé à l'achat.</p>
-        <p class="mt"><a class="btn btn-gold" href="acheter-or.html#tarifs">Voir les prix de l'agence</a></p>
+        <p class="mt"><a class="btn btn-gold" href="acheter-or.html">Or d'investissement à l'agence</a></p>
       </div>
     </section>
 
@@ -918,7 +918,7 @@ COIN_ROWS = "".join(
 
 acheter = service_hero("Or d'investissement", "Pièces, lingotins et lingots", "Acheter ou revendre de l'or d'investissement à Chartres",
     "Nous achetons et vendons des pièces, des lingotins et des lingots d'or. Nous vous indiquons leur poids d'or fin, les formats disponibles et le prix de chaque référence.",
-    "coins", [("coins", "Pièces et lingots", "Selon les disponibilités"), ("scale", "Poids d'or fin", "Indiqué pour chaque référence"), ("receipt-euro", "Achat et reprise", "Prix de chaque référence")]) + "\n" + subnav("acheter-or.html") + f'''
+    "coins", [("coins", "Pièces et lingots", "Selon les disponibilités"), ("scale", "Poids d'or fin", "Indiqué pour chaque référence"), ("receipt-euro", "Achat et reprise", "Prix communiqués à l'agence")]) + "\n" + subnav("acheter-or.html") + f'''
 
     <section class="section">
       <div class="container">
@@ -947,20 +947,13 @@ acheter = service_hero("Or d'investissement", "Pièces, lingotins et lingots", "
       </div>
     </section>
 
-    <section class="section" id="tarifs">
+    <section class="section" id="prix">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Tarifs</p>
-          <h2>Vous achetez à l'agence, vous revendez à l'agence</h2>
-          <p>Prix de chaque référence en euros, par pièce ou par lingot. {maj_tarifs()} Les prix sont confirmés au moment de la transaction.</p>
+          <p class="eyebrow">Prix</p>
+          <h2>Les prix sont communiqués à l'agence</h2>
+          <p>Le prix d'achat et le prix de reprise de chaque référence varient avec le cours de l'or. Ils vous sont indiqués à l'agence, avant toute transaction, et confirmés au moment de l'échange.</p>
         </header>
-        <div class="table-wrap">
-          <table class="data-table">
-            <caption>Prix d'achat et de reprise à l'agence</caption>
-            <thead><tr><th scope="col">Référence</th><th scope="col">Or fin (g)</th><th scope="col">Vous achetez à l'agence</th><th scope="col">Vous revendez à l'agence</th></tr></thead>
-            <tbody>{COIN_ROWS}</tbody>
-          </table>
-        </div>
         <p class="note"><strong>Le cours de l'or fluctue. Le prix obtenu à la revente peut être inférieur au prix payé à l'achat. L'or physique ne verse ni intérêts ni dividendes.</strong></p>
         <div class="split split-top mt">
           <div class="split-copy">
