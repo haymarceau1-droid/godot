@@ -688,7 +688,7 @@
     if (err) err.hidden = true; if (grid) grid.hidden = false;
     chart('or'); if (box.querySelector('[data-pchart="argent"]')) chart('argent');
     var src = box.querySelector('[data-source]');
-    if (src) src.textContent = 'Source : cours instantané gold-api.com · historique ' + ((range === '1d' || range === '7d') ? 'Yahoo Finance (contrats à terme, taux de change du moment)' : 'Stooq / Yahoo Finance') + ' · taux de change BCE (Frankfurter).';
+    if (src) src.textContent = 'Source : cours instantané gold-api.com · historique ' + ((range === '1d' || range === '7d') ? 'Yahoo Finance (contrats à terme, taux de change du moment)' : 'Yahoo Finance (contrat à terme)') + ' · taux de change BCE (Frankfurter).';
     box.hidden = false;
   }
 

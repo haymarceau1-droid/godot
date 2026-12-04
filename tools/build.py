@@ -684,7 +684,7 @@ home = f'''    <section class="hero hero-photo">
             <div class="price-chart" data-pchart="or" role="img" aria-label="Évolution du cours de l'or"></div>
           </article>
         </div>
-        <p class="price-source" data-source>Source : cours instantané gold-api.com · historique Stooq / Yahoo Finance · taux de change BCE (Frankfurter).</p>
+        <p class="price-source" data-source>Source : cours instantané gold-api.com · historique Yahoo Finance · taux de change BCE (Frankfurter).</p>
         <p class="note prices-note">Historique du cours de l'or en euros. Les performances passées ne préjugent pas des performances futures. Les prix de transaction incluent des éléments qui ne figurent pas dans ce cours. Le cours de l'or fluctue : le prix obtenu à la revente peut être inférieur au prix payé à l'achat.</p>
         <p class="mt"><a class="btn btn-gold" href="acheter-or.html">Or d'investissement à l'agence</a></p>
       </div>
@@ -1405,6 +1405,8 @@ RewriteEngine On
 # /index.html -> /
 RewriteCond %{{THE_REQUEST}} \\s/index\\.html[\\s?]
 RewriteRule ^index\\.html$ / [L,R=301]
+# API du cours de l'or : /api/cours -> api/cours.php
+RewriteRule ^api/cours/?$ api/cours.php [L,QSA]
 {maint_gate}</IfModule>
 
 # Anciennes adresses du site -> nouvelles pages

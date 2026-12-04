@@ -2,7 +2,7 @@
 // Le navigateur n'appelle que ce site (/api/cours?range=1m|1y|5y) : aucune requête tierce côté visiteur, aucune clé exposée.
 // Sources (gratuites, sans clé) :
 //   - cours instantané : gold-api.com (XAU / XAG en dollars)
-//   - historique quotidien : Stooq (xauusd / xagusd), secours Yahoo Finance (GC=F / SI=F)
+//   - historique : Yahoo Finance (GC=F / SI=F, contrats à terme, en dollars) ; Stooq n'est plus utilisable (vérification JavaScript)
 //   - taux USD→EUR : Frankfurter / BCE (instantané et historique), secours open.er-api.com
 const OZ = 31.1034768; // grammes dans une once troy
 const DAYS = { '1d': 1, '7d': 7, '1m': 31, '1y': 366, '5y': 1827 };
@@ -46,14 +46,8 @@ async function fxSeries(from, to) {
 }
 
 // Historique quotidien en dollars : [[timestampSecondes, prixUsdOnce], ...]
-async function usdHistory(stooq, yahoo, from, to) {
-  try {
-    const csv = await get(`https://stooq.com/q/d/l/?s=${stooq}&d1=${ymd(from).replace(/-/g, '')}&d2=${ymd(to).replace(/-/g, '')}&i=d`, 8000, true);
-    const rows = csv.trim().split('\n').slice(1).map((l) => l.split(','));
-    const out = rows.map((r) => [Date.parse(r[0] + 'T12:00:00Z') / 1000, parseFloat(r[4])]).filter((p) => p[0] && p[1] > 0);
-    if (out.length > 5) return out;
-  } catch (e) { if (process.env.COURS_DEBUG) console.error('stooq', e.message); }
-  const y = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${yahoo}?period1=${Math.floor(from / 1000)}&period2=${Math.floor(to / 1000)}&interval=1d`, 8000);
+async function usdHistory(yahoo, from, to, interval) {
+  const y = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${yahoo}?period1=${Math.floor(from / 1000)}&period2=${Math.floor(to / 1000)}&interval=${interval}`, 9000);
   const r = y.chart.result[0], close = r.indicators.quote[0].close;
   return r.timestamp.map((t, i) => [t, close[i]]).filter((p) => p[1] > 0);
 }
@@ -79,10 +73,10 @@ async function intraday(yahoo, range, rate, livePerG, now) {
   return out;
 }
 
-async function history(stooq, yahoo, range, rate, livePerG, now) {
+async function history(yahoo, range, rate, livePerG, now) {
   if (range === '1d' || range === '7d') return intraday(yahoo, range, rate, livePerG, now);
   const from = new Date(now - DAYS[range] * 864e5);
-  const usd = await usdHistory(stooq, yahoo, from, new Date(now));
+  const usd = await usdHistory(yahoo, from.getTime(), now, range === '5y' ? '1wk' : '1d');
   const pts = usd.map(([t, p]) => [t, (p * rate(new Date(t * 1000))) / OZ]).filter((p) => p[1] > 0);
   const out = sample(pts);
   if (out.length) out[out.length - 1] = [Math.floor(now / 1000), livePerG]; // la courbe se termine sur le cours instantané
@@ -107,8 +101,8 @@ module.exports = async (req, res) => {
     try {
       const rateAt = (range === '1d' || range === '7d') ? rate : await fxSeries(new Date(now - DAYS[range] * 864e5), new Date(now));
       const [h1, h2] = await Promise.all([
-        history('xauusd', 'GC=F', range, rateAt, or.eur_g, now).catch((e) => { if (process.env.COURS_DEBUG) console.error(e); return null; }),
-        history('xagusd', 'SI=F', range, rateAt, argent.eur_g, now).catch(() => null),
+        history('GC=F', range, rateAt, or.eur_g, now).catch((e) => { if (process.env.COURS_DEBUG) console.error(e); return null; }),
+        history('SI=F', range, rateAt, argent.eur_g, now).catch(() => null),
       ]);
       hist = { or: h1, argent: h2 };
     } catch (e) { /* pas de courbe */ }
